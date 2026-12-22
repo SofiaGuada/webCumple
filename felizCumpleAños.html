@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>¡Feliz Cumpleaños Ailu! </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf7ff, #c8e6f8, #edf8ff);
+    font-family: 'Poppins', sans-serif;
+    color: #527c9e;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    min-height: 100vh;
+    padding: 45px 15px 70px;
+    text-align: center;
+    position: relative;
+}
+
+/* TÍTULO */
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 6vw, 55px);
+    color: #548bb5;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    font-size: 16px;
+    font-weight: 300;
+    color: #668ba8;
+}
+
+/* CONFETI */
+
+#confeti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.confeti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    border-radius: 3px;
+    opacity: .85;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* TORTA */
+
+.escenario {
+    width: 100%;
+    max-width: 520px;
+    margin: 40px auto 25px;
+    animation: aparecer 1.5s ease;
+}
+
+.torta-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* MENSAJE */
+
+.mensaje {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #538fbc;
+    margin: 25px 0;
+}
+
+/* SOBRE */
+
+.zona-carta {
+    margin: 55px auto 0;
+    animation: aparecer 1s ease;
+}
+
+.titulo-carta {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #598db5;
+    margin-bottom: 25px;
+}
+
+.sobre {
+    position: relative;
+    width: 290px;
+    height: 185px;
+    margin: 25px auto;
+    background: #b8dcf4;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #548bb544;
+    cursor: pointer;
+    perspective: 700px;
+    transition: transform .3s;
+}
+
+.sobre:hover {
+    transform: translateY(-5px);
+}
+
+.sobre-base {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #d8edfc, #91c3e5);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+}
+
+.solapa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #a9d2ed, #d8efff);
+    clip-path: polygon(0 0, 50% 57%, 100% 0);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 4;
+}
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.corazon-sobre {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    font-size: 35px;
+    z-index: 5;
+    transition: .3s;
+    color: #548fbd;
+}
+
+.sobre.abierto .corazon-sobre {
+    opacity: 0;
+}
+
+.instruccion {
+    font-size: 14px;
+    color: #668ba8;
+    margin-top: 15px;
+}
+
+/* CARTA */
+
+.carta {
+    display: none;
+    max-width: 650px;
+    width: 95%;
+    margin: 45px auto;
+    padding: 45px 40px;
+    background: linear-gradient(145deg, #ffffff, #f2f9ff);
+    border: 1px solid #c5e3f6;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #5c94ba30;
+    text-align: left;
+    line-height: 2;
+    position: relative;
+    overflow: hidden;
+}
+
+.carta::before {
+    content: "♡";
+    position: absolute;
+    top: 5px;
+    right: 20px;
+    font-size: 55px;
+    color: #d1eafa;
+    opacity: .6;
+}
+
+.carta h2 {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    font-size: 43px;
+    color: #5795c2;
+    margin-bottom: 25px;
+}
+
+.carta p {
+    color: #68869d;
+    font-size: 15px;
+    margin-bottom: 17px;
+    min-height: 20px;
+    white-space: pre-wrap;
+}
+
+.firma {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px !important;
+    color: #5795c2 !important;
+    margin-top: 30px;
+}
+
+/* ESCRITURA ANIMADA */
+
+.letra-animada {
+    opacity: 0;
+    animation: aparecerLetra .08s forwards;
+}
+
+@keyframes aparecerLetra {
+    from {
+        opacity: 0;
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* BOTÓN PARA CERRAR */
+
+.boton-cerrar {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #80bce2, #4f91c2);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.boton-cerrar:hover {
+    transform: translateY(-3px);
+}
+
+/* PIE DE PÁGINA */
+
+.pie {
+    margin-top: 50px;
+    font-size: 13px;
+    color: #7d9db4;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media(max-width: 500px) {
+
+    .contenedor {
+        padding-top: 35px;
+    }
+
+    .escenario {
+        max-width: 95%;
+    }
+
+    .carta {
+        padding: 30px 22px;
+    }
+
+    .carta h2 {
+        font-size: 36px;
+    }
+
+    .sobre {
+        width: 260px;
+        height: 165px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="Feliz Cumpleaños.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- CAPA DE CONFETI -->
+<div id="confeti"></div>
+
+<main class="contenedor">
+
+    <h1>¡Feliz Cumple Ailu! <span style="color:#438cc5">♥</span></h1>
+
+    <p class="subtitulo">
+        Hoy es un día muuuy especial...
+    </p>
+
+    <!-- TORTA -->
+
+    <div class="escenario">
+
+        <img
+            class="torta-imagen"
+            src="https://thumbs.dreamstime.com/b/torta-de-cumplea%C3%B1os-azul-clara-12623021.jpg"
+            alt="Torta de cumpleaños celeste"
+        >
+
+    </div>
+
+    <p class="mensaje">
+        Que todos tus deseos se hagan realidad... 💙
+    </p>
+
+    <!-- SOBRE -->
+
+    <section class="zona-carta" id="zonaCarta">
+
+        <h2 class="titulo-carta">
+            Todavía hay algo más...
+        </h2>
+
+        <div
+            class="sobre"
+            id="sobre"
+            onclick="abrirCarta()"
+            role="button"
+            tabindex="0"
+            aria-label="Abrir la carta"
+            onkeydown="if(event.key === 'Enter' || event.key === ' ') abrirCarta()"
+        >
+
+            <div class="sobre-base"></div>
+
+            <div class="solapa"></div>
+
+            <div class="corazon-sobre">♥</div>
+
+        </div>
+
+        <p class="instruccion" id="instruccion">
+            Tocá el sobre para descubrir tu sorpresa.
+        </p>
+
+    </section>
+
+    <!-- CARTA -->
+
+    <article class="carta" id="carta">
+
+        <h2>Para alguien muy especial 💙</h2>
+
+        <p class="texto-animado">
+           ¡Felices 15 años! 💙
+        </p>
+
+        <p class="texto-animado">
+         Hoy es un día muy especial, ya tenés 15 años. Deseo que en esta nueva etapa, en la que a veces se siente que todo pasa muy rápido, tengas momentos hermosos, nuevas oportunidades, sueños cumplidos y muchísimas sonrisas.
+        </p>
+
+        <p class="texto-animado">
+            Ojalá puedas ser consciente de todas las cosas que llegan a tu vida: no solo de las buenas, sino también de las malas, que son las que nos "ayudan" a ser mejores. Y acordate: no dejes para mañana lo que podés hacer hoy.
+        </p>
+
+        <p class="texto-animado">
+         Que nunca te falten motivos para ser feliz, personas que te quieran y momentos que hagan que la vida valga aún más la pena.
+        </p>
+
+        <p class="texto-animado">
+          Espero que disfrutes muchísimo tu día, porque te merecés todas las cosas lindas que la vida pueda regalarte.
+        </p>
+
+        <p class="firma texto-animado">
+            Con mucho cariño, Sofi 
+        </p>
+
+        <button
+            class="boton-cerrar"
+            onclick="cerrarCarta()"
+        >
+            Guardar carta en el sobre
+        </button>
+
+    </article>
+
+    <footer class="pie">
+        Hecho especialmente para vos ♡
+    </footer>
+
+</main>
+
+<script>
+
+/* CONFETI CONTINUO */
+
+const colores = [
+    "#8ecdf2",
+    "#b6e0fa",
+    "#ffffff",
+    "#6ca9d4",
+    "#d3efff",
+    "#a6cdec"
+];
+
+function crearConfeti() {
+
+    const confeti = document.createElement("span");
+
+    confeti.classList.add("confeti");
+
+    confeti.style.left = Math.random() * 100 + "vw";
+
+    confeti.style.backgroundColor =
+        colores[Math.floor(Math.random() * colores.length)];
+
+    confeti.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    confeti.style.width =
+        (Math.random() * 6 + 5) + "px";
+
+    confeti.style.height =
+        (Math.random() * 9 + 7) + "px";
+
+    document.getElementById("confeti").appendChild(confeti);
+
+    setTimeout(() => {
+        confeti.remove();
+    }, 8500);
+
+}
+
+setInterval(crearConfeti, 180);
+
+
+/* ABRIR CARTA */
+
+let cartaAbierta = false;
+let temporizadores = [];
+
+function abrirCarta() {
+
+    if (cartaAbierta) return;
+
+    cartaAbierta = true;
+
+    const sobre = document.getElementById("sobre");
+    const carta = document.getElementById("carta");
+    const instruccion = document.getElementById("instruccion");
+
+    sobre.classList.add("abierto");
+
+    instruccion.textContent = "Tu sorpresa está llegando... 💙";
+
+    setTimeout(() => {
+
+        carta.style.display = "block";
+
+        carta.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        animarCarta();
+
+    }, 900);
+
+}
+
+
+/* ESCRITURA LETRA POR LETRA */
+
+function animarCarta() {
+
+    const parrafos = document.querySelectorAll(".texto-animado");
+
+    let tiempoTotal = 0;
+
+    parrafos.forEach((parrafo) => {
+
+        const texto = parrafo.textContent.trim();
+
+        parrafo.textContent = "";
+
+        [...texto].forEach((caracter) => {
+
+            const span = document.createElement("span");
+
+            span.textContent = caracter;
+
+            span.classList.add("letra-animada");
+
+            span.style.animationDelay = tiempoTotal + "s";
+
+            parrafo.appendChild(span);
+
+            tiempoTotal += 0.035;
+
+        });
+
+        tiempoTotal += 0.8;
+
+    });
+
+}
+
+
+/* CERRAR CARTA */
+
+function cerrarCarta() {
+
+    const sobre = document.getElementById("sobre");
+    const carta = document.getElementById("carta");
+    const instruccion = document.getElementById("instruccion");
+
+    carta.style.display = "none";
+
+    sobre.classList.remove("abierto");
+
+    instruccion.textContent =
+        "Tocá el sobre para volver a descubrir tu sorpresa.";
+
+    cartaAbierta = false;
+
+    document.getElementById("zonaCarta").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+const musica = document.getElementById("musica");
+
+document.addEventListener("click", function iniciarMusica() {
+    musica.play();
+}, { once: true });
+</script>
+
+</body>
+</html>
